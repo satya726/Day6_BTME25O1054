@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Songs, playlists and lyrics live in `src/lib/music/library.ts`; playback rules (next/previous, shuffle, lyric timing, search) are pure functions in `src/lib/music/player-logic.ts` with tests in `src/test/`. Why: the rules stay testable without a browser or audio.
+- All playback state goes through `PlayerProvider` (`src/components/player/player-context.tsx`), which owns the single audio element. Why: two audio elements would play over each other.
+- Audio and cover art are CDN assets referenced through `*.asset.json` pointers in `src/assets/`, never committed as media files. Why: keeps the repo small.
+- The app is dark-only: colours come from the tokens in `src/styles.css`; no light theme or hard-coded colour classes. Why: the look is black and orange by design.
